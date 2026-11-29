@@ -1,4 +1,12 @@
-# 🐈 Floppa API - O Cérebro do Bot
+# Floppa API
+
+Floppa API is the Python and Flask backend for a WhatsApp bot. The bot forwards commands to the API, which handles third-party requests and returns JSON. The backend also stores links between WhatsApp and Last.fm accounts so music commands can look up the correct profile.
+
+- **Music:** Look up recent tracks, top artists and albums, and play counts via Last.fm.
+- **Game alerts:** Check for free games and prepare previews for group messages.
+- **Chat:** Route chat commands to external services.
+
+## Documentação em português
 
 Este projeto é o backend oficial desenvolvido para o **Floppa**, um bot de WhatsApp.
 
