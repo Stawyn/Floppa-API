@@ -1,49 +1,42 @@
-# Floppa API
+![Floppa API · Python and Flask integrations for WhatsApp](.github/readme/floppa.svg)
 
-Floppa API is the Python and Flask backend for a WhatsApp bot. The bot forwards commands to the API, which handles third-party requests and returns JSON. The backend also stores links between WhatsApp and Last.fm accounts so music commands can look up the correct profile.
+**[Try the offline demo](https://github.com/Stawyn/Stawyn/tree/main/examples/floppa-lastfm)** &nbsp; · &nbsp; [Browse routes](app/routes/) &nbsp; · &nbsp; [Explore services](app/services/)
 
-- **Music:** Look up recent tracks, top artists and albums, and play counts via Last.fm.
-- **Game alerts:** Check for free games and prepare previews for group messages.
-- **Chat:** Route chat commands to external services.
+Floppa is a WhatsApp bot. I built its **Flask API** so the bot can ask a short question like *“What am I listening to?”* and get structured data back, ready for a chat reply.
 
-## Documentação em português
+## One message, end to end
 
-Este projeto é o backend oficial desenvolvido para o **Floppa**, um bot de WhatsApp.
+1. A listener links a Last.fm profile to their WhatsApp account.
+2. The bot forwards a music request. The [Last.fm route](app/routes/lastfm.py) resolves the linked profile.
+3. The [music service](app/services/lastfm.py) looks up the track and listening data.
+4. The API sends JSON back to the bot, which formats the reply.
 
-A API serve como uma camada de inteligência e processamento de dados, permitindo que o bot (o "corpo", provavelmente feito em Node/Baileys) seja leve e apenas repasse comandos, enquanto este serviço Python cuida da lógica pesada, integrações com terceiros e manutenção de estado.
+> **Sample reply from the demo**  
+> Now playing **Night Drive** by **Demo Artist**  
+> *City Lights* · 12 plays
 
-## 🎯 Objetivo do Projeto
+## Explore the integrations
 
-O objetivo principal é centralizar funcionalidades complexas que seriam difíceis ou desorganizadas de manter diretamente no código do bot de WhatsApp. Ele atua como um *middleware* entre o usuário do WhatsApp e serviços como Last.fm, Character.AI e APIs de jogos.
+| Area | What the bot can request |
+| :--- | :--- |
+| [Last.fm](app/routes/lastfm.py) | Recent tracks, top artists, albums and play counts |
+| [Game alerts](app/routes/alerts.py) | Free game offers and previews for a group chat |
+| [AI chat](app/routes/ai.py) | Conversation and text responses from external providers |
+| [Media](app/routes/downloads.py) | Media links the bot can use in a reply |
 
-### Como funciona a integração?
+## Test the music flow
 
-1. **O Usuário** manda uma mensagem no WhatsApp (ex: `!musica`).
-2. **O Bot** captura o ID do usuário (ex: `551199999@s.whatsapp.net`).
-3. **O Bot** faz uma requisição para esta API:
-   `GET /fm/recent?number=551199999&apikey=...`
-4. **Esta API**:
-   - Identifica o usuário no banco de dados local (`DATABASE_FM.json`).
-   - Consulta a API do Last.fm.
-   - Formata os dados e retorna um JSON limpo.
-5. **O Bot** recebe o JSON e envia a resposta formatada no chat.
+The [standalone example](https://github.com/Stawyn/Stawyn/tree/main/examples/floppa-lastfm) uses sample data and Python’s standard library. You can compare a successful lookup with two common failures and run six automated checks. The full Flask application depends on external services and configuration.
 
----
+<details>
+<summary><strong>Em português</strong></summary>
 
-## 🚀 Funcionalidades (Contexto do Bot)
+Desenvolvi esta API em **Python e Flask** para um bot de WhatsApp. Ela associa cada conta ao perfil do Last.fm, consulta o histórico musical e devolve os dados em JSON. Também reúne alertas de jogos gratuitos, respostas de IA e recursos de mídia.
 
-### 🤖 IA & Chat (A "Alma" do Floppa)
-- **Conversa Natural (`/ai/floppa`):** Rota que conecta o WhatsApp diretamente ao **Character.AI**. Isso dá ao bot sua personalidade única, permitindo que os usuários conversem com o "Floppa" em tempo real.
-- **Consultas Gerais (`/ai/gpt4`):** Para quando os usuários pedem resumos ou ajuda com textos, utilizando GPT-4 via provedores livres (`g4f`).
+A [demonstração local](https://github.com/Stawyn/Stawyn/tree/main/examples/floppa-lastfm) usa dados fictícios e não exige uma conta do WhatsApp ou do Last.fm.
 
-### 🎵 Sistema de Música (Last.fm)
-O diferencial aqui é o mapeamento **Número de WhatsApp ↔ Usuário Last.fm**.
-- **Registro Automático:** O comando de registro salva o vínculo entre o número do "Zap" e a conta do Last.fm.
-- **Privacidade:** O bot só precisa enviar o número de telefone (JID) de quem enviou a mensagem; a API resolve quem é o usuário.
-- **Comandos Suportados:** Música atual, top álbuns/artistas e playcount.
-
-### 🎮 Utilitários para Grupos
-- **Jogos Grátis:** A API verifica periodicamente e filtra jogos grátis, gerando thumbnails via ImgBB para que o bot possa enviar a imagem do jogo junto com o link no grupo.
-- **Downloader de Mídia:** Permite que usuários enviem links (Instagram, TikTok, YouTube) e o bot receba o link direto do arquivo de vídeo para enviar nativamente no chat.
+</details>
 
 ---
+
+[João Victor Brandini](https://github.com/Stawyn) · [LinkedIn](https://www.linkedin.com/in/joaovictorbrandini/)
